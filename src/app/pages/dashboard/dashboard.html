@@ -440,10 +440,11 @@
                     </h3>
 
                     <p>
-                        Você utilizou 26,2% das suas entradas
-                        neste mês. Mantendo esse ritmo, sua
+                        Você utilizou {{ percentualGastos | number:'1.1-1' }}% 
+                        das suas entradas neste mês. 
+                        Mantendo esse ritmo, sua
                         economia mensal pode chegar a
-                        <strong>R$ 2.450,00.</strong>
+                        <strong>R$ {{ economiaProjetada | number:'1.2-2' }}</strong>
                     </p>
 
                 </div>
@@ -648,23 +649,28 @@
                             class="donut-chart"
                             [style.background]="
                                 'conic-gradient(' +
-                                '#16BAC5 0% ' +
+
+                                '#5863F8 0% ' +
                                 despesasPorCategoria[0].percentual + '%, ' +
 
-                                '#5863F8 ' +
+                                '#16bac5 ' +
                                 despesasPorCategoria[0].percentual + '% ' +
                                 (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual) + '%, ' +
 
-                                '#54B97A ' +
+                                '#8B5CF6 ' +
                                 (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual) + '% ' +
                                 (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual) + '%, ' +
 
-                                '#F4A340 ' +
+                                '#54B97A ' +
                                 (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual) + '% ' +
                                 (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual + despesasPorCategoria[3].percentual) + '%, ' +
 
-                                '#8B5CF6 ' +
-                                (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual + despesasPorCategoria[3].percentual) + '% 100%)'
+                                '#F4A340 ' +
+                                (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual + despesasPorCategoria[3].percentual) + '% ' +
+                                (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual + despesasPorCategoria[3].percentual + despesasPorCategoria[4].percentual) + '%, ' +
+
+                                '#9CA3AF ' +
+                                (despesasPorCategoria[0].percentual + despesasPorCategoria[1].percentual + despesasPorCategoria[2].percentual + despesasPorCategoria[3].percentual + despesasPorCategoria[4].percentual) + '% 100%)'
                             ">
 
                             <div class="donut-center">
@@ -701,6 +707,7 @@
                                     [ngClass]="{
                                         'food': categoria.categoria === 'Alimentação',
                                         'shopping': categoria.categoria === 'Compras',
+                                        'bills': categoria.categoria === 'Contas',
                                         'transport': categoria.categoria === 'Transporte',
                                         'leisure': categoria.categoria === 'Lazer',
                                         'others': categoria.categoria === 'Outros'

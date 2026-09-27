@@ -73,7 +73,7 @@ header {
     border: none;
     border-radius: 50%;
     background-color: var(--gray);
-    color: white;
+    color: var(--text);
     cursor: pointer;
     transition: 0.2s;
 }
@@ -107,7 +107,7 @@ header {
     border: none;
     border-radius: 30px;
     background-color: var(--gray);
-    color: white;
+    color: var(--text);
     cursor: pointer;
     text-align: left;
 }
@@ -614,7 +614,7 @@ header {
 }
 
 .insight-content strong {
-    color: white;
+    color: var(--text);
 }
 
 .insight-button {
@@ -868,8 +868,12 @@ header {
     border-radius: 2px;
 }
 
-.category-dot.housing {
+.category-dot.shopping {
     background-color: var(--cyan);
+}
+
+.category-dot.bills {
+    background-color: var(--purple);
 }
 
 .category-dot.food {
@@ -1086,7 +1090,7 @@ header {
 }
 
 .goal-footer strong {
-    color: white;
+    color: var(--text);
     font-size: 11px;
 }
 
@@ -1208,7 +1212,7 @@ header {
 }
 
 .investment-item strong {
-    color: white;
+    color: var(--text);
     font-size: 12px;
     white-space: nowrap;
 }

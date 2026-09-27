@@ -41,7 +41,7 @@ main {
 
 .page-header h1 {
     margin: 0 0 7px;
-    color: #edf2ef;
+    color: var(--text);
     font-size: clamp(23px, 2vw, 27px);
     font-weight: 700;
 }
@@ -154,7 +154,7 @@ main {
 .investment-summary-card > strong {
     display: block;
     overflow-wrap: anywhere;
-    color: #edf2ef;
+    color: var(--text);
     font-size: clamp(19px, 2vw, 22px);
     line-height: 1;
 }
@@ -222,7 +222,7 @@ main {
 
 .section-heading h2 {
     margin: 0 0 5px;
-    color: #dce3df;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -242,7 +242,7 @@ main {
 }
 
 .chart-value strong {
-    color: #e8eeeb;
+    color: var(--text);
     font-size: 15px;
 }
 
@@ -386,7 +386,7 @@ main {
 }
 
 .donut-center strong {
-    color: #e8eeeb;
+    color: var(--text);
     font-size: 20px;
 }
 
@@ -426,7 +426,7 @@ main {
 
 .distribution-item > strong {
     flex-shrink: 0;
-    color: #dce3df;
+    color: var(--text);
     font-size: 10px;
 }
 
@@ -472,7 +472,7 @@ main {
 
 .section-title h2 {
     margin: 0 0 5px;
-    color: #dce3df;
+    color: var(--text);
     font-size: 16px;
 }
 
@@ -588,7 +588,7 @@ main {
 
 .investment-title strong {
     overflow: hidden;
-    color: #dce3df;
+    color: var(--text);
     font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -648,7 +648,7 @@ main {
 }
 
 .investment-values strong {
-    color: #e5ebe8;
+    color: var(--text);
     font-size: 17px;
     overflow-wrap: anywhere;
 }
@@ -763,7 +763,7 @@ main {
 
 .investment-insight h3 {
     margin: 6px 0 6px;
-    color: #dfe6e2;
+    color: var(--text);
     font-size: 12px;
 }
 
@@ -815,7 +815,7 @@ main {
 .investment-open-finance strong {
     display: block;
     margin-bottom: 4px;
-    color: #aab5b1;
+    color: var(--text);
     font-size: 12px;
 }
 

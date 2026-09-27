@@ -363,7 +363,7 @@
                         </div>
 
                         <span class="budget-percentage normal">
-                            70%
+                            {{ dadosFinanceiros.getPercentualOrcamento('Alimentação') | number:'1.0-0' }}%
                         </span>
 
                     </div>
@@ -371,7 +371,7 @@
 
                     <div class="budget-values">
 
-                        <strong>R$ 420,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getGastoCategoria('Alimentação') | number:'1.2-2' }}</strong>
 
                         <span>de R$ 600,00</span>
 
@@ -381,14 +381,14 @@
                     <div class="category-progress">
                         <div
                             class="category-progress-fill normal"
-                            style="width: 70%;">
+                             [style.width.%]="dadosFinanceiros.getPercentualOrcamento('Alimentação')">
                         </div>
                     </div>
 
 
                     <div class="budget-footer">
                         <span>Restam</span>
-                        <strong>R$ 180,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getRestanteOrcamento('Alimentação') | number:'1.2-2' }}</strong>
                     </div>
 
                 </article>
@@ -416,7 +416,7 @@
                         </div>
 
                         <span class="budget-percentage warning">
-                            82%
+                            {{ dadosFinanceiros.getPercentualOrcamento('Lazer') | number:'1.0-0' }}%
                         </span>
 
                     </div>
@@ -424,7 +424,7 @@
 
                     <div class="budget-values">
 
-                        <strong>R$ 492,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getGastoCategoria('Lazer') | number:'1.2-2' }}</strong>
 
                         <span>de R$ 600,00</span>
 
@@ -434,14 +434,14 @@
                     <div class="category-progress">
                         <div
                             class="category-progress-fill warning"
-                            style="width: 82%;">
+                             [style.width.%]="dadosFinanceiros.getPercentualOrcamento('Lazer')">
                         </div>
                     </div>
 
 
                     <div class="budget-footer">
                         <span>Restam</span>
-                        <strong>R$ 108,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getRestanteOrcamento('Lazer') | number:'1.2-2' }}</strong>
                     </div>
 
                 </article>
@@ -469,7 +469,7 @@
                         </div>
 
                         <span class="budget-percentage normal">
-                            63%
+                            {{ dadosFinanceiros.getPercentualOrcamento('Transporte') | number:'1.0-0' }}%
                         </span>
 
                     </div>
@@ -477,7 +477,7 @@
 
                     <div class="budget-values">
 
-                        <strong>R$ 252,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getGastoCategoria('Transporte') | number:'1.2-2' }}</strong>
 
                         <span>de R$ 400,00</span>
 
@@ -487,14 +487,14 @@
                     <div class="category-progress">
                         <div
                             class="category-progress-fill normal"
-                            style="width: 63%;">
+                             [style.width.%]="dadosFinanceiros.getPercentualOrcamento('Transporte')">
                         </div>
                     </div>
 
 
                     <div class="budget-footer">
                         <span>Restam</span>
-                        <strong>R$ 148,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getRestanteOrcamento('Transporte') | number:'1.2-2' }}</strong>
                     </div>
 
                 </article>
@@ -522,7 +522,7 @@
                         </div>
 
                         <span class="budget-percentage normal">
-                            70%
+                            {{ dadosFinanceiros.getPercentualOrcamento('Compras') | number:'1.0-0' }}%
                         </span>
 
                     </div>
@@ -530,7 +530,7 @@
 
                     <div class="budget-values">
 
-                        <strong>R$ 280,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getGastoCategoria('Compras') | number:'1.2-2' }}</strong>
 
                         <span>de R$ 400,00</span>
 
@@ -540,14 +540,14 @@
                     <div class="category-progress">
                         <div
                             class="category-progress-fill normal"
-                            style="width: 70%;">
+                             [style.width.%]="dadosFinanceiros.getPercentualOrcamento('Compras')">
                         </div>
                     </div>
 
 
                     <div class="budget-footer">
                         <span>Restam</span>
-                        <strong>R$ 120,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getRestanteOrcamento('Compras') | number:'1.2-2' }}</strong>
                     </div>
 
                 </article>
@@ -575,7 +575,7 @@
                         </div>
 
                         <span class="budget-percentage normal">
-                            67%
+                            {{ dadosFinanceiros.getPercentualOrcamento('Contas') | number:'1.0-0' }}%
                         </span>
 
                     </div>
@@ -583,7 +583,7 @@
 
                     <div class="budget-values">
 
-                        <strong>R$ 600,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getGastoCategoria('Contas') | number:'1.2-2' }}</strong>
 
                         <span>de R$ 900,00</span>
 
@@ -593,14 +593,14 @@
                     <div class="category-progress">
                         <div
                             class="category-progress-fill normal"
-                            style="width: 67%;">
+                             [style.width.%]="dadosFinanceiros.getPercentualOrcamento('Contas')">
                         </div>
                     </div>
 
 
                     <div class="budget-footer">
                         <span>Restam</span>
-                        <strong>R$ 300,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getRestanteOrcamento('Contas') | number:'1.2-2' }}</strong>
                     </div>
 
                 </article>
@@ -628,7 +628,7 @@
                         </div>
 
                         <span class="budget-percentage normal">
-                            63%
+                            {{ dadosFinanceiros.getPercentualOrcamento('Outros') | number:'1.0-0' }}%
                         </span>
 
                     </div>
@@ -636,7 +636,7 @@
 
                     <div class="budget-values">
 
-                        <strong>R$ 188,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getGastoCategoria('Outros') | number:'1.2-2' }}</strong>
 
                         <span>de R$ 300,00</span>
 
@@ -646,14 +646,14 @@
                     <div class="category-progress">
                         <div
                             class="category-progress-fill normal"
-                            style="width: 63%;">
+                             [style.width.%]="dadosFinanceiros.getPercentualOrcamento('Outros')">
                         </div>
                     </div>
 
 
                     <div class="budget-footer">
                         <span>Restam</span>
-                        <strong>R$ 112,00</strong>
+                        <strong>R$ {{ dadosFinanceiros.getRestanteOrcamento('Outros') | number:'1.2-2' }}</strong>
                     </div>
 
                 </article>
@@ -912,7 +912,7 @@
                                 </div>
 
                                 <span>
-                                    R$ 1.365,00
+                                    R$ {{ dadosFinanceiros.saldo | number:'1.2-2' }}
                                 </span>
 
                             </div>

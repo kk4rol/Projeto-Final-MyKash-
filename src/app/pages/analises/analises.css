@@ -88,7 +88,7 @@ main {
     flex-shrink: 0;
     gap: 8px;
     padding: 11px 14px;
-    color: #dce3e2;
+    color: var(--text);
     background-color: var(--card);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -192,7 +192,7 @@ main {
 }
 
 .analysis-card p strong {
-    color: #e8eeee;
+    color: var(--text);
 }
 
 .card-footer {
@@ -226,7 +226,7 @@ main {
     height: 5px;
     margin-top: 16px;
     overflow: hidden;
-    background-color: #303937;
+    background-color: var(--progress);
     border-radius: 10px;
 }
 
@@ -571,7 +571,7 @@ main {
 }
 
 .category-info strong {
-    color: #e7eeee;
+    color: var(--text);
 }
 
 .category-bar {
@@ -626,13 +626,13 @@ main {
 }
 
 .profile-insight p {
-    color: #cbd2d1;
+    color: var(--text-secondary);
     font-size: 12px;
     line-height: 1.4;
 }
 
 .profile-insight strong {
-    color: white;
+    color: var(--text);
 }
 
 /* =====================================================
@@ -823,7 +823,7 @@ main {
 }
 
 .summary-main > p strong {
-    color: white;
+    color: var(--text);
 }
 
 .summary-message {
@@ -833,7 +833,7 @@ main {
     margin-top: 15px;
     padding: 10px 12px;
     box-sizing: border-box;
-    color: #dce4e2;
+    color: var(--text-secondary);
     background-color: rgba(255, 255, 255, 0.04);
     border-radius: 7px;
     font-size: 12px;

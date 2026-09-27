@@ -93,6 +93,7 @@ export class Dashboard implements OnInit {
     const categorias = [
       'Alimentação',
       'Compras',
+      'Contas',
       'Transporte',
       'Lazer',
       'Outros'

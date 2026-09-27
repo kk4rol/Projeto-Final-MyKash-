@@ -12,6 +12,8 @@
 
     --background-secondary: #121817;
 
+    --header: #151b1a;
+
     --card: #202625;
 
     --card-hover: #252c2a;
@@ -32,6 +34,10 @@
 
     --orange: #f4a340;
 
+    --purple: rgb(139, 92, 246);
+
+    --progress: #151b1a;
+
 }
 
 body {
@@ -47,7 +53,7 @@ body.tema-claro {
     --background-secondary: #ffffff;
 
     /* CARDS */
-    --card: #eef2f1;
+    --card: #ffffff;
     --card-hover: transparent;
 
     /* TEXTOS */
@@ -62,6 +68,10 @@ body.tema-claro {
     --blue: #5863f8;
 
     /* HEADER */
-    --header: #ffffff;
+    --header: #DDEBE9;
+    --gray: #eef2f1;
+
+    /* BARRA DE PROGRESSO */
+    --progress: #303734;
 
 }

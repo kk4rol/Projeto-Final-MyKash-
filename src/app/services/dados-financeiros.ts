@@ -362,4 +362,12 @@ export class DadosFinanceiros {
     return Math.min((gasto / orcamento) * 100, 100);
   }
 
+  getRestanteOrcamento(categoria: string): number {
+
+    const orcamento = this.orcamentos[categoria] || 0;
+    const gasto = this.getGastoCategoria(categoria);
+
+    return Math.max(orcamento - gasto, 0);
+  }
+
 }

@@ -38,7 +38,7 @@ main {
             rgba(88, 99, 248, 0.06),
             transparent 28%
         ),
-        #171d1c;
+        var(--background);
 }
 
 
@@ -56,7 +56,7 @@ main {
 
 .page-header h1 {
     margin: 0 0 7px;
-    color: #f4f7f6;
+    color: var(--text);
     font-size: clamp(23px, 2vw, 28px);
     font-weight: 650;
     letter-spacing: -0.5px;
@@ -133,13 +133,8 @@ main {
     min-height: 95px;
     padding: 20px 22px;
     box-sizing: border-box;
-    background:
-        linear-gradient(
-            145deg,
-            #202725,
-            #1c2221
-        );
-    border: 1px solid rgba(255, 255, 255, 0.055);
+    background-color: var(--card);
+    border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
     transition: 0.25s ease;
@@ -215,7 +210,7 @@ main {
 }
 
 .summary-card strong {
-    color: #f2f5f4;
+    color: var(--text);
     font-size: clamp(16px, 1.5vw, 18px);
     font-weight: 650;
     overflow-wrap: anywhere;
@@ -240,7 +235,7 @@ main {
 
 .section-title h2 {
     margin: 0 0 5px;
-    color: #edf2f0;
+    color: var(--text);
     font-size: 19px;
     font-weight: 600;
 }
@@ -275,13 +270,8 @@ main {
     min-width: 0;
     box-sizing: border-box;
     padding: 22px;
-    background:
-        linear-gradient(
-            145deg,
-            #222927,
-            #1d2422
-        );
-    border: 1px solid rgba(255, 255, 255, 0.055);
+    background-color: var(--card);
+    border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
     transition:
@@ -541,7 +531,7 @@ main {
 
 .goal-info h3 {
     margin: 0 0 6px;
-    color: #f0f4f2;
+    color: var(--text);
     font-size: 16px;
     font-weight: 600;
     overflow-wrap: anywhere;
@@ -584,7 +574,7 @@ main {
 }
 
 .goal-values strong {
-    color: #e9efed;
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
     overflow-wrap: anywhere;
