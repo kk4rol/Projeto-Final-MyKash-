@@ -2,7 +2,8 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter } from '@angular/router';
 import localePt from '@angular/common/locales/pt';
 import { LOCALE_ID } from '@angular/core'; 
-import { registerLocaleData } from '@angular/common';  
+import { registerLocaleData } from '@angular/common';
+import { provideHttpClient } from '@angular/common/http';  
 
 import { routes } from './app.routes';
 
@@ -14,6 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     {provide: LOCALE_ID,
-      useValue: 'pt-BR'}
+      useValue: 'pt-BR'},
+    provideHttpClient()
   ]
 };

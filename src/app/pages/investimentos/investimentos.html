@@ -1,9 +1,9 @@
+
 <!-- =====================================================
-         HEADER
+     HEADER
 ====================================================== -->
 
 <app-cabecalho></app-cabecalho>
-
 
 <div class="layout">
 
@@ -11,366 +11,403 @@
 
     <main>
 
-        <!-- CABEÇALHO -->
-        <section class="page-header">
+        <!-- =====================================================
+             QUESTIONÁRIO DE PERFIL DO INVESTIDOR
+        ====================================================== -->
 
-            <div>
+        @if (mostrarQuestionario) {
 
-                <h1>Seus investimentos</h1>
+            <section class="profile-questionnaire">
 
-                <p>
-                    Acompanhe seu patrimônio, seus rendimentos
-                    e a distribuição da sua carteira.
-                </p>
-            </div>
+                <div class="profile-questionnaire-header">
 
-            <div class="period-selector">
-                <span class="material-symbols-outlined">
-                    calendar_month
-                </span>
+                    <span class="page-label">DESCUBRA SEU PERFIL</span>
 
-                <select>
-                    <option>Este mês</option>
-                    <option>Últimos 3 meses</option>
-                    <option>Últimos 6 meses</option>
-                    <option>Este ano</option>
-                </select>
-            </div>
-
-        </section>
-
-
-        <!-- RESUMO -->
-        <section class="investment-summary">
-
-            <article class="investment-summary-card main-value">
-
-                <div class="summary-card-top">
-                    <span>Patrimônio investido</span>
-
-                    <div class="summary-icon cyan">
-                        <span class="material-symbols-outlined">
-                            account_balance
-                        </span>
-                    </div>
-                </div>
-
-                <strong>R$ 12.480,00</strong>
-
-                <div class="summary-footer positive">
-
-                    <span class="material-symbols-outlined">
-                        trending_up
-                    </span>
-
-                    <span>+8,4% no período</span>
-
-                </div>
-
-            </article>
-
-
-            <article class="investment-summary-card">
-
-                <div class="summary-card-top">
-                    <span>Rentabilidade</span>
-
-                    <div class="summary-icon purple">
-                        <span class="material-symbols-outlined">
-                            percent
-                        </span>
-                    </div>
-                </div>
-
-                <strong class="positive-value">+8,4%</strong>
-
-                <p>Rentabilidade acumulada</p>
-
-            </article>
-
-
-            <article class="investment-summary-card">
-
-                <div class="summary-card-top">
-                    <span>Rendimentos</span>
-
-                    <div class="summary-icon green">
-                        <span class="material-symbols-outlined">
-                            monetization_on
-                        </span>
-                    </div>
-                </div>
-
-                <strong>R$ 968,40</strong>
-
-                <p>Ganhos acumulados</p>
-
-            </article>
-
-
-            <article class="investment-summary-card">
-
-                <div class="summary-card-top">
-                    <span>Aportes</span>
-
-                    <div class="summary-icon orange">
-                        <span class="material-symbols-outlined">
-                            add_card
-                        </span>
-                    </div>
-                </div>
-
-                <strong>R$ 1.200,00</strong>
-
-                <p>Adicionados este mês</p>
-
-            </article>
-
-        </section>
-
-
-        <!-- EVOLUÇÃO + DISTRIBUIÇÃO -->
-        <section class="investment-overview">
-
-            <!-- EVOLUÇÃO -->
-            <article class="chart-card evolution-card">
-
-                <div class="section-heading">
-
-                    <div>
-                        <h2>Evolução do patrimônio</h2>
-
-                        <p>
-                            Acompanhe o crescimento dos seus investimentos.
-                        </p>
-                    </div>
-
-                    <div class="chart-value">
-                        <strong>R$ 12.480</strong>
-                        <span>valor atual</span>
-                    </div>
-
-                </div>
-
-
-                <div class="investment-chart">
-
-                    <div class="chart-y-axis">
-                        <span>14k</span>
-                        <span>12k</span>
-                        <span>10k</span>
-                        <span>8k</span>
-                        <span>6k</span>
-                    </div>
-
-                    <div class="chart-area">
-
-                        <div class="chart-grid">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <svg
-                            class="line-chart"
-                            viewBox="0 0 700 250"
-                            preserveAspectRatio="none">
-
-                            <defs>
-
-                                <linearGradient
-                                    id="investmentGradient"
-                                    x1="0"
-                                    y1="0"
-                                    x2="0"
-                                    y2="1">
-
-                                    <stop
-                                        offset="0%"
-                                        stop-color="#16BAC5"
-                                        stop-opacity="0.25" />
-
-                                    <stop
-                                        offset="100%"
-                                        stop-color="#16BAC5"
-                                        stop-opacity="0" />
-
-                                </linearGradient>
-
-                            </defs>
-
-                            <path
-                                class="chart-area-fill"
-                                d="
-                                M0,210
-                                L100,190
-                                L200,175
-                                L300,150
-                                L400,135
-                                L500,105
-                                L600,90
-                                L700,55
-                                L700,250
-                                L0,250
-                                Z
-                                " />
-
-                            <path
-                                class="chart-line"
-                                d="
-                                M0,210
-                                L100,190
-                                L200,175
-                                L300,150
-                                L400,135
-                                L500,105
-                                L600,90
-                                L700,55
-                                " />
-
-                            <circle cx="700" cy="55" r="5" />
-
-                        </svg>
-
-                        <div class="chart-months">
-                            <span>Mai</span>
-                            <span>Jun</span>
-                            <span>Jul</span>
-                            <span>Ago</span>
-                            <span>Set</span>
-                            <span>Out</span>
-                            <span>Nov</span>
-                            <span>Dez</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- DISTRIBUIÇÃO -->
-            <article class="chart-card distribution-card">
-
-                <div class="section-heading">
-
-                    <div>
-                        <h2>Distribuição da carteira</h2>
-
-                        <p>Onde seu dinheiro está investido.</p>
-                    </div>
-
-                </div>
-
-
-                <div class="distribution-content">
-
-                    <div class="donut-chart">
-
-                        <div class="donut-center">
-                            <strong>100%</strong>
-                            <span>Carteira</span>
-                        </div>
-
-                    </div>
-
-
-                    <div class="distribution-list">
-
-                        <div class="distribution-item">
-
-                            <div class="distribution-name">
-                                <span class="legend cyan"></span>
-                                <span>Renda fixa</span>
-                            </div>
-
-                            <strong>45%</strong>
-
-                        </div>
-
-
-                        <div class="distribution-item">
-
-                            <div class="distribution-name">
-                                <span class="legend purple"></span>
-                                <span>Fundos</span>
-                            </div>
-
-                            <strong>25%</strong>
-
-                        </div>
-
-
-                        <div class="distribution-item">
-
-                            <div class="distribution-name">
-                                <span class="legend orange"></span>
-                                <span>Ações</span>
-                            </div>
-
-                            <strong>20%</strong>
-
-                        </div>
-
-
-                        <div class="distribution-item">
-
-                            <div class="distribution-name">
-                                <span class="legend green"></span>
-                                <span>Criptoativos</span>
-                            </div>
-
-                            <strong>10%</strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- MEUS INVESTIMENTOS -->
-        <section class="investments-section">
-
-            <div class="section-title">
-
-                <div>
-                    <h2>Meus investimentos</h2>
+                    <h2>Qual é o seu perfil de investidor?</h2>
 
                     <p>
-                        Veja como cada investimento está performando.
+                        Responda às perguntas abaixo para descobrir como você lida
+                        com riscos e investimentos.
                     </p>
+
+                    <div class="question-progress">
+
+                        <span>
+                            Pergunta {{ perguntaAtual + 1 }} de {{ perguntasPerfil.length }}
+                        </span>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                [style.width.%]="((perguntaAtual + 1) / perguntasPerfil.length) * 100">
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <button class="add-investment-button">
+                <div class="question-card">
 
-                    <span class="material-symbols-outlined">
-                        add
-                    </span>
+                    <h3>{{ perguntasPerfil[perguntaAtual].pergunta }}</h3>
 
-                    Adicionar investimento
+                    <div class="question-options">
+
+                        @for (
+                            alternativa of perguntasPerfil[perguntaAtual].alternativas;
+                            track $index
+                        ) {
+
+                            <button
+                                type="button"
+                                class="question-option"
+                                [class.selected]="respostasPerfil[perguntaAtual] === alternativa.pontos"
+                                (click)="selecionarResposta(alternativa.pontos)">
+
+                                <span>{{ alternativa.texto }}</span>
+
+                                @if (respostasPerfil[perguntaAtual] === alternativa.pontos) {
+                                    <span class="selected-check">✓</span>
+                                }
+
+                            </button>
+
+                        }
+
+                    </div>
+
+                    <div class="question-navigation">
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            (click)="perguntaAnterior()"
+                            [disabled]="perguntaAtual === 0">
+
+                            Voltar
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-primary"
+                            (click)="proximaPergunta()"
+                            [disabled]="respostasPerfil[perguntaAtual] === undefined">
+
+                            @if (perguntaAtual === perguntasPerfil.length - 1) {
+                                Ver meu resultado
+                            } @else {
+                                Próxima pergunta
+                            }
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        }
+
+        <!-- =====================================================
+             RESULTADO DO PERFIL DO INVESTIDOR
+        ====================================================== -->
+
+        @else if (mostrarResultadoPerfil && resultadoPerfil) {
+
+            <section class="profile-result">
+
+                <div class="profile-result-header">
+
+                    <span class="page-label">SEU RESULTADO</span>
+
+                    <h2>Seu perfil de investidor é:</h2>
+
+                    <h1>{{ resultadoPerfil.perfil }}</h1>
+
+                    <p>{{ resultadoPerfil.descricao }}</p>
+
+                </div>
+
+                <div class="profile-score">
+
+                    <span>Pontuação obtida</span>
+
+                    <strong>{{ resultadoPerfil.pontuacao }} / 15</strong>
+
+                </div>
+
+                <div class="profile-result-info">
+
+                    <h3>O que isso significa?</h3>
+
+                    <p>
+                        Esse resultado é uma referência educativa sobre suas preferências
+                        e sua tolerância a riscos. Ele não representa uma recomendação
+                        individual de investimentos.
+                    </p>
+
+                </div>
+
+                <div class="profile-result-actions">
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        (click)="iniciarQuestionario()">
+
+                        Refazer questionário
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        (click)="mostrarResultadoPerfil = false">
+
+                        Continuar
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        }
+
+        <!-- =====================================================
+             EXPERIÊNCIA DE PRIMEIRO ACESSO
+        ====================================================== -->
+
+        @else if (!mostrarCarteiraDemonstrativa) {
+
+            <section class="beginner-header">
+
+                <div>
+
+                    <span class="page-label">SUA JORNADA FINANCEIRA</span>
+
+                    <h1>Comece a explorar seus investimentos</h1>
+
+                    <p>
+                        Aprenda, descubra seu perfil e conheça possibilidades
+                        para fazer seu dinheiro trabalhar por você.
+                    </p>
+
+                </div>
+
+                <button
+                    class="demo-toggle"
+                    type="button"
+                    (click)="mostrarCarteiraDemonstrativa = true">
+
+                    <span class="material-symbols-outlined">visibility</span>
+
+                    Ver carteira demonstrativa
 
                 </button>
 
-            </div>
+            </section>
 
+            <section class="beginner-summary">
 
-            <div class="investments-grid">
+                <div class="beginner-summary-icon">
 
+                    <span class="material-symbols-outlined">
+                        account_balance_wallet
+                    </span>
 
-                <!-- INVESTIMENTO 1 -->
-                <article class="investment-card">
+                </div>
 
-                    <div class="investment-card-header">
+                <div class="beginner-summary-content">
 
-                        <div class="investment-type-icon fixed">
+                    <span class="beginner-eyebrow">SEU PONTO DE PARTIDA</span>
+
+                    <h2>Você ainda não tem investimentos cadastrados.</h2>
+
+                    <p>
+                        Não tem problema! Esta área vai ajudar você a entender
+                        como investir e acompanhar seus investimentos quando começar.
+                    </p>
+
+                </div>
+
+                <div class="beginner-total">
+
+                    <span>Patrimônio investido</span>
+
+                    <strong>R$ 0,00</strong>
+
+                </div>
+
+            </section>
+
+            <section class="beginner-actions">
+
+                <article class="beginner-action-card">
+
+                    <div class="beginner-action-icon cyan">
+
+                        <span class="material-symbols-outlined">school</span>
+
+                    </div>
+
+                    <span class="beginner-eyebrow">APRENDA</span>
+
+                    <h3>Conheça os investimentos</h3>
+
+                    <p>
+                        Entenda como funcionam renda fixa, renda variável,
+                        fundos e outras modalidades.
+                    </p>
+
+                    <span class="beginner-card-note">Conteúdo educativo</span>
+
+                </article>
+
+                <article
+                    class="beginner-action-card"
+                    (click)="iniciarQuestionario()"
+                    role="button"
+                    tabindex="0"
+                    (keydown.enter)="iniciarQuestionario()"
+                    id="cardQuestionario">
+
+                    <div class="beginner-action-icon purple">
+
+                        <span class="material-symbols-outlined">psychology</span>
+
+                    </div>
+
+                    <span class="beginner-eyebrow">AUTOCONHECIMENTO</span>
+
+                    <h3>Descubra seu perfil</h3>
+
+                    <p>
+                        Responda a algumas perguntas sobre seus objetivos,
+                        prazos e tolerância a riscos.
+                    </p>
+
+                    <span class="beginner-card-note">Questionário guiado</span>
+
+                </article>
+
+                <article class="beginner-action-card assistant-card">
+
+                    <div class="beginner-action-icon green">
+
+                        <span class="material-symbols-outlined">auto_awesome</span>
+
+                    </div>
+
+                    <span class="beginner-eyebrow">INTELIGÊNCIA ARTIFICIAL</span>
+
+                    <h3>Converse com o MyKash Invest</h3>
+
+                    <p>
+                        Tire dúvidas, peça explicações e compare alternativas
+                        de investimento no seu ritmo.
+                    </p>
+
+                    <span class="beginner-card-note">
+                        Assistente integrado nesta página
+                    </span>
+
+                </article>
+
+            </section>
+
+            <section class="beginner-open-finance">
+
+                <div class="open-finance-icon">
+
+                    <span class="material-symbols-outlined">sync</span>
+
+                </div>
+
+                <div>
+
+                    <strong>Conecte suas instituições quando quiser</strong>
+
+                    <p>
+                        Com sua autorização, informações de investimentos disponíveis
+                        via Open Finance poderão aparecer aqui. Você também pode
+                        explorar a área sem conectar nenhuma instituição.
+                    </p>
+
+                </div>
+
+            </section>
+
+        }
+
+        <!-- =====================================================
+             CARTEIRA DEMONSTRATIVA
+        ====================================================== -->
+
+        @else {
+
+            <!-- CABEÇALHO -->
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1>Seus investimentos</h1>
+
+                    <p>
+                        Acompanhe seu patrimônio, seus rendimentos
+                        e a distribuição da sua carteira.
+                    </p>
+
+                </div>
+
+                <div class="demo-header-actions">
+
+                    <button
+                        class="demo-toggle"
+                        type="button"
+                        (click)="mostrarCarteiraDemonstrativa = false">
+
+                        <span class="material-symbols-outlined">arrow_back</span>
+
+                        Voltar ao iniciante
+
+                    </button>
+
+                    <div class="period-selector">
+
+                        <span class="material-symbols-outlined">
+                            calendar_month
+                        </span>
+
+                        <select>
+                            <option>Este mês</option>
+                            <option>Últimos 3 meses</option>
+                            <option>Últimos 6 meses</option>
+                            <option>Este ano</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RESUMO -->
+
+            <section class="investment-summary">
+
+                <article class="investment-summary-card main-value">
+
+                    <div class="summary-card-top">
+
+                        <span>Patrimônio investido</span>
+
+                        <div class="summary-icon cyan">
 
                             <span class="material-symbols-outlined">
                                 account_balance
@@ -378,303 +415,925 @@
 
                         </div>
 
-                        <div class="investment-title">
+                    </div>
 
-                            <strong>CDB Banco Inter</strong>
+                    <strong>
+                        {{ patrimonioTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
 
-                            <span>Renda fixa</span>
+                    <div class="summary-footer positive">
 
-                        </div>
+                        <span class="material-symbols-outlined">
+                            trending_up
+                        </span>
 
-                        <button class="investment-menu">
-                            <span class="material-symbols-outlined">
-                                more_vert
-                            </span>
-                        </button>
+                        <strong class="positive-value">
+                            {{ rentabilidadeTotal | number:'1.2-2':'pt-BR' }}%
+                        </strong>
 
                     </div>
 
+                </article>
 
-                    <div class="investment-values">
+                <article class="investment-summary-card">
+
+                    <div class="summary-card-top">
+
+                        <span>Rentabilidade</span>
+
+                        <div class="summary-icon purple">
+
+                            <span class="material-symbols-outlined">percent</span>
+
+                        </div>
+
+                    </div>
+
+                    <strong class="positive-value">+8,4%</strong>
+
+                    <p>Rentabilidade acumulada</p>
+
+                </article>
+
+                <article class="investment-summary-card">
+
+                    <div class="summary-card-top">
+
+                        <span>Rendimentos</span>
+
+                        <div class="summary-icon green">
+
+                            <span class="material-symbols-outlined">
+                                monetization_on
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        {{ rendimentosTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
+
+                    <p>Ganhos acumulados</p>
+
+                </article>
+
+                <article class="investment-summary-card">
+
+                    <div class="summary-card-top">
+
+                        <span>Aportes</span>
+
+                        <div class="summary-icon orange">
+
+                            <span class="material-symbols-outlined">add_card</span>
+
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        {{ aportesMensais | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </strong>
+
+                    <p>Adicionados este mês</p>
+
+                </article>
+
+            </section>
+
+            <!-- EVOLUÇÃO + DISTRIBUIÇÃO -->
+
+            <section class="investment-overview">
+
+                <!-- EVOLUÇÃO -->
+
+                <article class="chart-card evolution-card">
+
+                    <div class="section-heading">
 
                         <div>
-                            <span>Valor atual</span>
-                            <strong>R$ 4.860,00</strong>
+
+                            <h2>Evolução do patrimônio</h2>
+
+                            <p>
+                                Acompanhe o crescimento dos seus investimentos.
+                            </p>
+
                         </div>
 
-                        <div class="investment-return positive">
-                            <span>Rentabilidade</span>
-                            <strong>+8,2%</strong>
+                        <div class="chart-value">
+
+                            <strong>R$ 12.480</strong>
+
+                            <span>valor atual</span>
+
                         </div>
 
                     </div>
 
+                    <div class="investment-chart">
 
-                    <div class="investment-progress">
-
-                        <div class="progress-info">
-                            <span>Valor aplicado</span>
-                            <span>R$ 4.500,00</span>
+                        <div class="chart-y-axis">
+                            <span>14k</span>
+                            <span>12k</span>
+                            <span>10k</span>
+                            <span>8k</span>
+                            <span>6k</span>
                         </div>
 
-                        <div class="progress-bar">
-                            <span style="width: 82%;"></span>
+                        <div class="chart-area">
+
+                            <div class="chart-grid">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <svg
+                                class="line-chart"
+                                viewBox="0 0 700 250"
+                                preserveAspectRatio="none">
+
+                                <defs>
+
+                                    <linearGradient
+                                        id="investmentGradient"
+                                        x1="0"
+                                        y1="0"
+                                        x2="0"
+                                        y2="1">
+
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#16BAC5"
+                                            stop-opacity="0.25" />
+
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#16BAC5"
+                                            stop-opacity="0" />
+
+                                    </linearGradient>
+
+                                </defs>
+
+                                <path
+                                    class="chart-area-fill"
+                                    d="
+                                    M0,210
+                                    L100,190
+                                    L200,175
+                                    L300,150
+                                    L400,135
+                                    L500,105
+                                    L600,90
+                                    L700,55
+                                    L700,250
+                                    L0,250
+                                    Z
+                                    " />
+
+                                <path
+                                    class="chart-line"
+                                    d="
+                                    M0,210
+                                    L100,190
+                                    L200,175
+                                    L300,150
+                                    L400,135
+                                    L500,105
+                                    L600,90
+                                    L700,55
+                                    " />
+
+                                <circle cx="700" cy="55" r="5" />
+
+                            </svg>
+
+                            <div class="chart-months">
+                                <span>Mai</span>
+                                <span>Jun</span>
+                                <span>Jul</span>
+                                <span>Ago</span>
+                                <span>Set</span>
+                                <span>Out</span>
+                                <span>Nov</span>
+                                <span>Dez</span>
+                            </div>
+
                         </div>
 
                     </div>
 
                 </article>
 
+                <!-- DISTRIBUIÇÃO -->
 
-                <!-- INVESTIMENTO 2 -->
-                <article class="investment-card">
+                <article class="chart-card distribution-card">
 
-                    <div class="investment-card-header">
-
-                        <div class="investment-type-icon purple">
-
-                            <span class="material-symbols-outlined">
-                                pie_chart
-                            </span>
-
-                        </div>
-
-                        <div class="investment-title">
-
-                            <strong>Fundo Multimercado</strong>
-
-                            <span>Fundos</span>
-
-                        </div>
-
-                        <button class="investment-menu">
-                            <span class="material-symbols-outlined">
-                                more_vert
-                            </span>
-                        </button>
-
-                    </div>
-
-
-                    <div class="investment-values">
+                    <div class="section-heading">
 
                         <div>
-                            <span>Valor atual</span>
-                            <strong>R$ 3.120,00</strong>
-                        </div>
 
-                        <div class="investment-return positive">
-                            <span>Rentabilidade</span>
-                            <strong>+6,8%</strong>
+                            <h2>Distribuição da carteira</h2>
+
+                            <p>Onde seu dinheiro está investido.</p>
+
                         </div>
 
                     </div>
 
+                    <div class="distribution-content">
 
-                    <div class="investment-progress">
+                        <div class="donut-chart">
 
-                        <div class="progress-info">
-                            <span>Valor aplicado</span>
-                            <span>R$ 2.924,00</span>
+                            <div class="donut-center">
+
+                                <strong>100%</strong>
+
+                                <span>Carteira</span>
+
+                            </div>
+
                         </div>
 
-                        <div class="progress-bar purple-bar">
-                            <span style="width: 68%;"></span>
+                        <div class="distribution-list">
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-name">
+                                    <span class="legend cyan"></span>
+                                    <span>Renda fixa</span>
+                                </div>
+
+                                <strong>
+                                    {{ distribuicaoCarteira[0].percentual | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-name">
+                                    <span class="legend purple"></span>
+                                    <span>Fundos</span>
+                                </div>
+
+                                <strong>
+                                    {{ distribuicaoCarteira[1].percentual | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-name">
+                                    <span class="legend orange"></span>
+                                    <span>Ações</span>
+                                </div>
+
+                                <strong>
+                                    {{ distribuicaoCarteira[2].percentual | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-name">
+                                    <span class="legend green"></span>
+                                    <span>Criptoativos</span>
+                                </div>
+
+                                <strong>
+                                    {{ distribuicaoCarteira[3].percentual | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
                         </div>
 
                     </div>
 
                 </article>
 
+            </section>
 
-                <!-- INVESTIMENTO 3 -->
-                <article class="investment-card">
+            <!-- MEUS INVESTIMENTOS -->
 
-                    <div class="investment-card-header">
+            <section class="investments-section">
 
-                        <div class="investment-type-icon orange">
+                <div class="section-title">
 
-                            <span class="material-symbols-outlined">
-                                show_chart
-                            </span>
+                    <div>
 
-                        </div>
+                        <h2>Meus investimentos</h2>
 
-                        <div class="investment-title">
-
-                            <strong>Ações</strong>
-
-                            <span>Renda variável</span>
-
-                        </div>
-
-                        <button class="investment-menu">
-                            <span class="material-symbols-outlined">
-                                more_vert
-                            </span>
-                        </button>
+                        <p>
+                            Veja como cada investimento está performando.
+                        </p>
 
                     </div>
 
+                    <button class="add-investment-button">
 
-                    <div class="investment-values">
+                        <span class="material-symbols-outlined">add</span>
 
-                        <div>
-                            <span>Valor atual</span>
-                            <strong>R$ 2.500,00</strong>
-                        </div>
+                        Adicionar investimento
 
-                        <div class="investment-return positive">
-                            <span>Rentabilidade</span>
-                            <strong>+12,4%</strong>
-                        </div>
+                    </button>
 
-                    </div>
+                </div>
 
+                <div class="investments-grid">
 
-                    <div class="investment-progress">
+                    <!-- INVESTIMENTO 1 -->
 
-                        <div class="progress-info">
-                            <span>Valor aplicado</span>
-                            <span>R$ 2.223,00</span>
-                        </div>
+                    <article class="investment-card">
 
-                        <div class="progress-bar orange-bar">
-                            <span style="width: 74%;"></span>
-                        </div>
+                        <div class="investment-card-header">
 
-                    </div>
+                            <div class="investment-type-icon fixed">
 
-                </article>
+                                <span class="material-symbols-outlined">
+                                    account_balance
+                                </span>
 
+                            </div>
 
-                <!-- INVESTIMENTO 4 -->
-                <article class="investment-card">
+                            <div class="investment-title">
 
-                    <div class="investment-card-header">
+                                <strong>CDB Banco Inter</strong>
 
-                        <div class="investment-type-icon green">
+                                <span>Renda fixa</span>
 
-                            <span class="material-symbols-outlined">
-                                currency_bitcoin
-                            </span>
+                            </div>
 
-                        </div>
+                            <button class="investment-menu">
 
-                        <div class="investment-title">
+                                <span class="material-symbols-outlined">
+                                    more_vert
+                                </span>
 
-                            <strong>Bitcoin</strong>
-
-                            <span>Criptoativos</span>
+                            </button>
 
                         </div>
 
-                        <button class="investment-menu">
-                            <span class="material-symbols-outlined">
-                                more_vert
-                            </span>
-                        </button>
+                        <div class="investment-values">
 
-                    </div>
+                            <div>
+                                <span>Valor atual</span>
 
+                                <strong>
+                                    {{ investimentos[0].valorAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </strong>
+                            </div>
 
-                    <div class="investment-values">
+                            <div class="investment-return positive">
 
-                        <div>
-                            <span>Valor atual</span>
-                            <strong>R$ 2.000,00</strong>
+                                <span>Rentabilidade</span>
+
+                                <strong>
+                                    {{ ((investimentos[0].valorAtual / investimentos[0].valorAplicado) - 1) * 100 | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
                         </div>
 
-                        <div class="investment-return negative">
-                            <span>Rentabilidade</span>
-                            <strong>-2,1%</strong>
+                        <div class="investment-progress">
+
+                            <div class="progress-info">
+                                <span>Valor aplicado</span>
+
+                                <span>
+                                    {{ investimentos[0].valorAplicado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </span>
+                            </div>
+
+                            <div class="progress-bar">
+                                <span style="width: 82%;"></span>
+                            </div>
+
                         </div>
 
-                    </div>
+                    </article>
 
+                    <!-- INVESTIMENTO 2 -->
 
-                    <div class="investment-progress">
+                    <article class="investment-card">
 
-                        <div class="progress-info">
-                            <span>Valor aplicado</span>
-                            <span>R$ 2.043,00</span>
+                        <div class="investment-card-header">
+
+                            <div class="investment-type-icon purple">
+
+                                <span class="material-symbols-outlined">
+                                    pie_chart
+                                </span>
+
+                            </div>
+
+                            <div class="investment-title">
+
+                                <strong>Fundo Multimercado</strong>
+
+                                <span>Fundos</span>
+
+                            </div>
+
+                            <button class="investment-menu">
+
+                                <span class="material-symbols-outlined">
+                                    more_vert
+                                </span>
+
+                            </button>
+
                         </div>
 
-                        <div class="progress-bar green-bar">
-                            <span style="width: 55%;"></span>
+                        <div class="investment-values">
+
+                            <div>
+                                <span>Valor atual</span>
+
+                                <strong>
+                                    {{ investimentos[1].valorAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </strong>
+                            </div>
+
+                            <div class="investment-return positive">
+
+                                <span>Rentabilidade</span>
+
+                                <strong>
+                                    {{ ((investimentos[1].valorAtual / investimentos[1].valorAplicado) - 1) * 100 | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
                         </div>
 
-                    </div>
+                        <div class="investment-progress">
 
-                </article>
+                            <div class="progress-info">
+                                <span>Valor aplicado</span>
 
-            </div>
+                                <span>
+                                    {{ investimentos[1].valorAplicado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </span>
+                            </div>
 
-        </section>
+                            <div class="progress-bar purple-bar">
+                                <span style="width: 68%;"></span>
+                            </div>
 
+                        </div>
 
-        <!-- INSIGHT -->
-        <section class="investment-insight">
+                    </article>
 
-            <div class="insight-icon">
+                    <!-- INVESTIMENTO 3 -->
 
-                <span class="material-symbols-outlined">
-                    lightbulb
+                    <article class="investment-card">
+
+                        <div class="investment-card-header">
+
+                            <div class="investment-type-icon orange">
+
+                                <span class="material-symbols-outlined">
+                                    show_chart
+                                </span>
+
+                            </div>
+
+                            <div class="investment-title">
+
+                                <strong>Ações</strong>
+
+                                <span>Renda variável</span>
+
+                            </div>
+
+                            <button class="investment-menu">
+
+                                <span class="material-symbols-outlined">
+                                    more_vert
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="investment-values">
+
+                            <div>
+                                <span>Valor atual</span>
+
+                                <strong>
+                                    {{ investimentos[2].valorAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </strong>
+                            </div>
+
+                            <div class="investment-return positive">
+
+                                <span>Rentabilidade</span>
+
+                                <strong>
+                                    {{ ((investimentos[2].valorAtual / investimentos[2].valorAplicado) - 1) * 100 | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="investment-progress">
+
+                            <div class="progress-info">
+                                <span>Valor aplicado</span>
+
+                                <span>
+                                    {{ investimentos[2].valorAplicado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </span>
+                            </div>
+
+                            <div class="progress-bar orange-bar">
+                                <span style="width: 74%;"></span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- INVESTIMENTO 4 -->
+
+                    <article class="investment-card">
+
+                        <div class="investment-card-header">
+
+                            <div class="investment-type-icon green">
+
+                                <span class="material-symbols-outlined">
+                                    currency_bitcoin
+                                </span>
+
+                            </div>
+
+                            <div class="investment-title">
+
+                                <strong>Bitcoin</strong>
+
+                                <span>Criptoativos</span>
+
+                            </div>
+
+                            <button class="investment-menu">
+
+                                <span class="material-symbols-outlined">
+                                    more_vert
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="investment-values">
+
+                            <div>
+                                <span>Valor atual</span>
+
+                                <strong>
+                                    {{ investimentos[3].valorAtual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </strong>
+                            </div>
+
+                            <div class="investment-return negative">
+
+                                <span>Rentabilidade</span>
+
+                                <strong>
+                                    {{ ((investimentos[3].valorAtual / investimentos[3].valorAplicado) - 1) * 100 | number:'1.2-2':'pt-BR' }}%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="investment-progress">
+
+                            <div class="progress-info">
+                                <span>Valor aplicado</span>
+
+                                <span>
+                                    {{ investimentos[3].valorAplicado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                                </span>
+                            </div>
+
+                            <div class="progress-bar green-bar">
+                                <span style="width: 55%;"></span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- INSIGHT -->
+
+            <section class="investment-insight">
+
+                <div class="insight-icon">
+
+                    <span class="material-symbols-outlined">lightbulb</span>
+
+                </div>
+
+                <div>
+
+                    <span>VISÃO DA SUA CARTEIRA</span>
+
+                    <h3>
+                        Sua carteira está concentrada em renda fixa.
+                    </h3>
+
+                    <p>
+                        Atualmente, 45% do seu patrimônio investido
+                        está em renda fixa. Acompanhe a distribuição
+                        dos seus investimentos para entender como seu
+                        dinheiro está dividido entre diferentes tipos
+                        de ativos.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- OPEN FINANCE -->
+
+            <section class="investment-open-finance">
+
+                <div class="open-finance-icon">
+
+                    <span class="material-symbols-outlined">sync</span>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Dados sincronizados via Open Finance
+                    </strong>
+
+                    <p>
+                        No MyKash$, seus investimentos podem ser
+                        centralizados junto às demais movimentações
+                        financeiras das instituições conectadas.
+                    </p>
+
+                </div>
+
+                <span class="sync-status">
+                    Sincronizado hoje
                 </span>
 
-            </div>
+            </section>
 
-            <div>
+        }
 
-                <span>VISÃO DA SUA CARTEIRA</span>
+        <!-- =====================================================
+             ASSISTENTE INTELIGENTE MYKASH
+             VISÍVEL NA TELA INICIAL E NA CARTEIRA
+        ====================================================== -->
 
-                <h3>
-                    Sua carteira está concentrada em renda fixa.
-                </h3>
+        @if (!mostrarQuestionario && !mostrarResultadoPerfil) {
 
-                <p>
-                    Atualmente, 45% do seu patrimônio investido
-                    está em renda fixa. Acompanhe a distribuição
-                    dos seus investimentos para entender como seu
-                    dinheiro está dividido entre diferentes tipos
-                    de ativos.
-                </p>
+            <section class="investment-assistant">
 
-            </div>
+                <div class="assistant-heading">
 
-        </section>
+                    <div class="assistant-heading-icon">
 
+                        <span class="material-symbols-outlined">
+                            auto_awesome
+                        </span>
 
-        <!-- OPEN FINANCE -->
-        <section class="investment-open-finance">
+                    </div>
 
-            <div class="open-finance-icon">
+                    <div class="assistant-heading-content">
 
-                <span class="material-symbols-outlined">
-                    sync
-                </span>
+                        <h2>MyKash Invest - Assistente de investimentos</h2>
 
-            </div>
+                        <p>
+                            Tire dúvidas, aprenda sobre investimentos e explore
+                            possibilidades com ajuda da inteligência artificial.
+                        </p>
 
-            <div>
+                    </div>
 
-                <strong>
-                    Dados sincronizados via Open Finance
-                </strong>
+                    <button
+                        class="new-chat-button"
+                        type="button"
+                        (click)="novaConversa()"
+                        [disabled]="carregando">
 
-                <p>
-                    No MyKash$, seus investimentos podem ser
-                    centralizados junto às demais movimentações
-                    financeiras das instituições conectadas.
-                </p>
+                        <span class="material-symbols-outlined">add</span>
 
-            </div>
+                        Nova conversa
 
-            <span class="sync-status">
-                Sincronizado hoje
-            </span>
+                    </button>
 
-        </section>
+                </div>
+
+                <div class="assistant-chat">
+
+                    <div class="assistant-messages" #messagesContainer>
+
+                        @if (mensagens.length === 0) {
+
+                            <div class="assistant-welcome">
+
+                                <strong>Olá! Como posso ajudar você?</strong>
+
+                                <p>
+                                    Posso explicar conceitos financeiros,
+                                    apresentar modalidades de investimento
+                                    e ajudar você a compreender o mercado.
+                                </p>
+
+                                <div class="assistant-suggestions">
+
+                                    <button
+                                        type="button"
+                                        (click)="pergunta = 'Nunca investi antes. Por onde devo começar?'">
+
+                                        Nunca investi. Por onde começar?
+
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        (click)="pergunta = 'Qual é a diferença entre renda fixa e renda variável?'">
+
+                                        Renda fixa ou variável?
+
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        (click)="pergunta = 'O que é um CDB e como funciona?'">
+
+                                        Como funciona um CDB?
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        }
+
+                        @for (mensagem of mensagens; track $index) {
+
+                            <div
+                                class="chat-message"
+                                [class.user-message]="mensagem.autor === 'usuario'"
+                                [class.ai-message]="mensagem.autor === 'assistente'">
+
+                                <div class="message-author">
+
+                                    @if (mensagem.autor === 'usuario') {
+
+                                        Você
+
+                                    } @else {
+
+                                        <span class="material-symbols-outlined">
+                                            auto_awesome
+                                        </span>
+
+                                        MyKash Invest
+
+                                    }
+
+                                </div>
+
+                                <div
+                                    class="message-content"
+                                    [innerHTML]="formatarMensagem(mensagem.texto)">
+                                </div>
+
+                            </div>
+
+                        }
+
+                        @if (carregando) {
+
+                            <div class="chat-message ai-message">
+
+                                <div class="message-author">
+                                    Assistente MyKash
+                                </div>
+
+                                <div class="typing-indicator">
+
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+
+                                    <small>Preparando sua resposta...</small>
+
+                                </div>
+
+                            </div>
+
+                        }
+
+                        @if (erro) {
+
+                            <div class="assistant-error">
+
+                                <div class="assistant-error-content">
+
+                                    <span class="material-symbols-outlined">
+                                        error_outline
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Não foi possível enviar sua mensagem
+                                        </strong>
+
+                                        <p>{{ erro }}</p>
+
+                                    </div>
+
+                                </div>
+
+                                @if (perguntaPendente) {
+
+                                    <button
+                                        type="button"
+                                        class="retry-button"
+                                        (click)="tentarNovamente()"
+                                        [disabled]="carregando">
+
+                                        <span class="material-symbols-outlined">
+                                            refresh
+                                        </span>
+
+                                        Tentar novamente
+
+                                    </button>
+
+                                }
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                    <form
+                        class="assistant-input-area"
+                        (ngSubmit)="enviarMensagem()">
+
+                        <input
+                            type="text"
+                            name="pergunta"
+                            [(ngModel)]="pergunta"
+                            placeholder="Digite sua pergunta sobre investimentos..."
+                            autocomplete="off"
+                            [disabled]="carregando">
+
+                        <button
+                            type="submit"
+                            [disabled]="!pergunta.trim() || carregando"
+                            aria-label="Enviar mensagem">
+
+                            <span class="material-symbols-outlined">
+                                send
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                    <p class="assistant-disclaimer">
+                        O assistente oferece informações educativas e não substitui
+                        uma avaliação profissional de investimentos.
+                    </p>
+
+                </div>
+
+            </section>
+
+        }
 
     </main>
 
