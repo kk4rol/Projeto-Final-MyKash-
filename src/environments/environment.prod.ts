@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://SUA-URL-DO-RENDER'
+  apiUrl: 'https://projeto-final-mykash.onrender.com'
 };
