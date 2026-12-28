@@ -18,6 +18,8 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
+app.use(express.json());
+
 // Rota para verificar se o servidor está funcionando
 app.get("/api/health", (req, res) => {
   res.json({
