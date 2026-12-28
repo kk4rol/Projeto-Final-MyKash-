@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface RespostaAssistente {
   reply: string;
@@ -47,7 +48,7 @@ export interface ContextoFinanceiro {
 })
 export class AssistenteInvestimentos {
 
-  private readonly apiUrl = 'http://localhost:3000/api/chat';
+  private readonly apiUrl = `${environment.apiUrl}/api/chat`;
 
   constructor(private http: HttpClient) {}
 

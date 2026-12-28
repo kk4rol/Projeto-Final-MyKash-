@@ -9,11 +9,14 @@ const PORT = process.env.PORT || 3000;
 console.log('Modelo Gemini carregado:', process.env.GEMINI_MODEL);
 
 // Configuração da comunicação com o Angular
-app.use(cors({
-  origin: "http://localhost:4200"
-}));
+const corsOptions = {
+  origin: [
+    "http://localhost:4200",
+    process.env.FRONTEND_URL
+  ].filter(Boolean)
+};
 
-app.use(express.json());
+app.use(cors(corsOptions));
 
 // Rota para verificar se o servidor está funcionando
 app.get("/api/health", (req, res) => {
@@ -317,6 +320,6 @@ const contextoFinanceiro = context
 });
 
 // Inicialização do servidor
-app.listen(PORT, () => {
-  console.log(`Servidor MyKash rodando em http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Servidor MyKash rodando na porta ${PORT}`);
 });
