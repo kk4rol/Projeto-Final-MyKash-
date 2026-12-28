@@ -71,6 +71,8 @@ export class Investimentos implements OnInit {
 
   mostrarCarteiraDemonstrativa = false;
 
+  private sessaoConversa = 0;
+
   // =========================================
 // PERFIL DO INVESTIDOR
 // =========================================
@@ -211,6 +213,52 @@ calcularPerfil(): void {
 // =========================================
 // CARTEIRA DEMONSTRATIVA
 // =========================================
+
+abrirCarteiraDemonstrativa(): void {
+
+  if (this.carregando) return;
+
+  // Invalida qualquer requisição de uma conversa anterior
+  this.sessaoConversa++;
+
+  // Limpa as mensagens
+  this.mensagens = [];
+  this.historico = [];
+
+  // Limpa os campos do chat
+  this.pergunta = '';
+  this.erro = '';
+  this.perguntaPendente = '';
+
+  // Remove a conversa salva
+  localStorage.removeItem(this.storageKey);
+
+  // Abre a carteira demonstrativa
+  this.mostrarCarteiraDemonstrativa = true;
+}
+
+voltarPerfilIniciante(): void {
+
+  if (this.carregando) return;
+
+  // Invalida qualquer requisição de uma conversa anterior
+  this.sessaoConversa++;
+
+  // Limpa as mensagens
+  this.mensagens = [];
+  this.historico = [];
+
+  // Limpa os campos do chat
+  this.pergunta = '';
+  this.erro = '';
+  this.perguntaPendente = '';
+
+  // Remove a conversa salva
+  localStorage.removeItem(this.storageKey);
+
+  // Volta para o perfil iniciante
+  this.mostrarCarteiraDemonstrativa = false;
+}
 
 investimentos: Investimento[] = [
   {
@@ -400,6 +448,9 @@ aportesMensais = 1200;
     this.carregando = true;
     this.erro = '';
 
+    // Identifica a sessão em que a pergunta foi enviada
+    const sessaoAtual = this.sessaoConversa;
+
     const contextoFinanceiro = this.obterContextoFinanceiro();
 
     this.assistente.enviarMensagem(
@@ -410,13 +461,14 @@ aportesMensais = 1200;
 
       next: (resposta) => {
 
-        // Adiciona resposta do assistente
+        // Ignora respostas de sessões anteriores
+        if (sessaoAtual !== this.sessaoConversa) return;
+
         this.mensagens.push({
           autor: 'assistente',
           texto: resposta.reply
         });
 
-        // Atualiza o histórico contextual
         this.historico.push(
           {
             role: 'user',
@@ -440,11 +492,13 @@ aportesMensais = 1200;
 
       error: (erro) => {
 
+        // Ignora erros de sessões anteriores
+        if (sessaoAtual !== this.sessaoConversa) return;
+
         console.error('Erro ao conversar com o assistente:', erro);
 
         this.erro = 'Não foi possível obter uma resposta. Verifique sua conexão e tente novamente.';
 
-        // Guarda a pergunta para uma nova tentativa
         this.perguntaPendente = mensagem;
 
         this.carregando = false;
