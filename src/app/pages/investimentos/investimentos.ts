@@ -667,7 +667,8 @@ obterContextoFinanceiro(): ContextoFinanceiro {
         }
       : null,
 
-    investimentos: this.investimentos.map(investimento => {
+    investimentos: this.mostrarCarteiraDemonstrativa
+      ? this.investimentos.map(investimento => {
 
       const rendimento =
         investimento.valorAtual - investimento.valorAplicado;
@@ -683,18 +684,34 @@ obterContextoFinanceiro(): ContextoFinanceiro {
         valorAtual: investimento.valorAtual,
         rendimento,
         rentabilidade
-      };
+        };
 
-    }),
+      })
+    : [],
 
-    aportesMensais: this.aportesMensais,
+    aportesMensais: this.mostrarCarteiraDemonstrativa
+      ? this.aportesMensais
+      : 0,
 
-    totalAplicado: this.totalAplicado,
-    patrimonioTotal: this.patrimonioTotal,
-    rendimentosTotal: this.rendimentosTotal,
-    rentabilidadeTotal: this.rentabilidadeTotal,
+    totalAplicado: this.mostrarCarteiraDemonstrativa
+      ? this.totalAplicado
+      : 0,
 
-    distribuicaoCarteira: this.distribuicaoCarteira
+    patrimonioTotal: this.mostrarCarteiraDemonstrativa
+      ? this.patrimonioTotal
+      : 0,
+
+    rendimentosTotal: this.mostrarCarteiraDemonstrativa
+      ? this.rendimentosTotal
+      : 0,
+
+    rentabilidadeTotal: this.mostrarCarteiraDemonstrativa
+      ? this.rentabilidadeTotal
+      : 0,
+
+    distribuicaoCarteira: this.mostrarCarteiraDemonstrativa
+      ? this.distribuicaoCarteira
+      : []
 
   };
 
